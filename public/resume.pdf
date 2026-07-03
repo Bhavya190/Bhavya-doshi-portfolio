@@ -1,0 +1,10 @@
+Bhavya Doshi Resume PDF.
+-----------------------
+This is a placeholder file for the resume. 
+
+To use your actual resume:
+1. Generate your resume as a PDF file (e.g. from Google Docs, Figma, Word, or Canva).
+2. Save or export it with the name "resume.pdf".
+3. Place/copy it into the "public" folder of this project, replacing this file.
+
+When you click "View Resume" or "Download PDF" on the portfolio website, it will link directly to your actual PDF file.
