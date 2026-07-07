@@ -13,6 +13,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-oswald);
+  --font-grotesk: var(--font-plus-jakarta);
 }
 
 * {
@@ -167,4 +169,11 @@ body {
 
 .animate-pulse-slower {
   animation: pulse-slower 16s ease-in-out infinite;
+}
+
+.bg-grid-pattern {
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 243, 222, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 243, 222, 0.03) 1px, transparent 1px);
 }
