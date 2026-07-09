@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence, Variants, LayoutGroup, useMotionValue, useSpring } from "framer-motion";
+import { motion, AnimatePresence, Variants, useMotionValue, useSpring } from "framer-motion";
 import Image from "next/image";
 import RotatingCircle from "@/components/RotatingCircle";
 
@@ -101,12 +101,11 @@ export default function Hero({ onIntroComplete }: HeroProps) {
   };
 
   return (
-    <LayoutGroup id="hero-layout-group">
-      <section
+    <section
         id="hero"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative w-full min-h-screen bg-gradient-to-tr from-[#212121] via-[#212121] to-[#D00000] text-[#fff3de] font-grotesk flex flex-col justify-between overflow-hidden bg-grid-pattern isolate"
+        className="relative w-full min-h-screen pt-32 bg-gradient-to-tr from-[#212121] via-[#212121] to-[#D00000] text-[#fff3de] font-grotesk flex flex-col justify-between overflow-hidden bg-grid-pattern isolate"
       >
       {/* Dynamic Red Glow Cloud in Background */}
       <div className="absolute top-[10%] right-[10%] w-[350px] h-[350px] sm:w-[500px] sm:h-[500px] bg-[#D00000]/15 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none z-0" />
@@ -152,9 +151,6 @@ export default function Hero({ onIntroComplete }: HeroProps) {
       <AnimatePresence>
         {showOverlay && (
           <motion.div
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: "easeInOut" }}
             className="fixed inset-0 z-50 bg-[#D00000] flex items-center justify-center"
           >
             {/* The expanding wash cover (only scales background) */}
@@ -180,22 +176,6 @@ export default function Hero({ onIntroComplete }: HeroProps) {
               }}
               className="w-12 h-12 bg-[#212121] shadow-2xl relative z-40"
             />
-
-            {/* The logo mark icon that stays at center and is visible, then animates to top bar */}
-            <motion.div
-              layoutId="logo-mark"
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ 
-                delay: 0.1,
-                type: "spring",
-                stiffness: 150,
-                damping: 15
-              }}
-              className="w-8 h-8 bg-[#D00000] rounded-lg flex items-center justify-center shadow-lg border border-[#fff3de]/10 absolute z-55"
-            >
-              <span className="text-[#fff3de] font-display font-bold text-xs tracking-tighter">BD</span>
-            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -206,41 +186,9 @@ export default function Hero({ onIntroComplete }: HeroProps) {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="flex-grow flex flex-col justify-between w-full px-6 sm:px-12 lg:px-16 py-6 relative z-20"
+          className="flex-grow flex flex-col justify-between w-full px-6 sm:px-12 lg:px-16 mt-6 pb-6 relative z-20"
         >
-          {/* Top Bar */}
-          <motion.div
-            variants={itemVariants}
-            className="w-full flex flex-col md:flex-row md:items-center justify-between py-4 border-b border-[#fff3de]/10 gap-4 md:gap-0 z-20 text-[10px] font-mono tracking-widest text-[#fff3de]/70 font-semibold uppercase"
-          >
-            {/* Left: Branding */}
-            <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
-              <div className="flex items-center gap-2">
-                <motion.div 
-                  layoutId="logo-mark"
-                  className="w-8 h-8 bg-[#D00000] rounded-lg flex items-center justify-center shadow-lg border border-[#fff3de]/10 relative z-30"
-                >
-                  <span className="text-[#fff3de] font-display font-bold text-xs tracking-tighter">BD</span>
-                </motion.div>
-                <span className="font-display font-bold text-sm sm:text-base tracking-wider text-[#fff3de]">BHAVYA DOSHI</span>
-              </div>
-            </div>
 
-            {/* Right: Navigation Menus */}
-            <nav 
-              className="flex items-center gap-x-5 sm:gap-x-6 overflow-x-auto whitespace-nowrap py-1 w-full md:w-auto justify-start md:justify-end select-none scrollbar-none"
-              style={{ scrollbarWidth: 'none' }}
-            >
-              <a href="#about" onClick={(e) => handleNavClick(e, "#about")} className="hover:text-[#D00000] transition-colors duration-200 cursor-pointer">about</a>
-              <a href="#experience" onClick={(e) => handleNavClick(e, "#experience")} className="hover:text-[#D00000] transition-colors duration-200 cursor-pointer">experience</a>
-              <a href="#education" onClick={(e) => handleNavClick(e, "#education")} className="hover:text-[#D00000] transition-colors duration-200 cursor-pointer">education</a>
-              <a href="#projects" onClick={(e) => handleNavClick(e, "#projects")} className="hover:text-[#D00000] transition-colors duration-200 cursor-pointer">projects</a>
-              <a href="#skills" onClick={(e) => handleNavClick(e, "#skills")} className="hover:text-[#D00000] transition-colors duration-200 cursor-pointer">skills</a>
-              <a href="#resume" onClick={(e) => handleNavClick(e, "#resume")} className="hover:text-[#D00000] transition-colors duration-200 cursor-pointer">resume</a>
-              <a href="#testimonials" onClick={(e) => handleNavClick(e, "#testimonials")} className="hover:text-[#D00000] transition-colors duration-200 cursor-pointer">testimonials</a>
-              <a href="#contact" onClick={(e) => handleNavClick(e, "#contact")} className="hover:text-[#D00000] transition-colors duration-200 cursor-pointer">contact me</a>
-            </nav>
-          </motion.div>
 
           {/* Middle Row (Grid Aligned Columns) */}
           <motion.div 
@@ -314,6 +262,5 @@ export default function Hero({ onIntroComplete }: HeroProps) {
       {/* Rotating Circle Badge */}
       {startContentAnimation && <RotatingCircle />}
       </section>
-    </LayoutGroup>
   );
 }

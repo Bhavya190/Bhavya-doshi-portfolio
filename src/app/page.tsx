@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { LayoutGroup } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
@@ -32,9 +33,9 @@ export default function Home() {
   }, [introComplete]);
 
   return (
-    <>
+    <LayoutGroup>
       {/* Floating Header */}
-      {/* {introComplete && <Navbar />} */}
+      <Navbar introComplete={introComplete} />
 
       {/* Main Single-Page Sections Container */}
       <main className="flex-grow">
@@ -71,6 +72,6 @@ export default function Home() {
 
       {/* Footer */}
       <Footer />
-    </>
+    </LayoutGroup>
   );
 }
